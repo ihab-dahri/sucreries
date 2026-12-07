@@ -1,10 +1,25 @@
 import Foundation
 
 struct Order {
-    var selectedBaseId: Int = 0          // 0 = Pancake par défaut
-    var isKingSize: Bool = false         // Uniquement si Pancake
-    var churrosCount: Int = 5            // 5, 10 ou 15 si Churros
-    var selectedToppingId: Int = 10      // 10 = None par défaut
+    var selectedBaseId: Int = 0 {
+        didSet {
+            
+            if selectedBaseId != 0 {
+                isKingSize = false
+            }
+            if selectedBaseId == 2 {
+                selectedSupplementIds.removeAll()
+                if selectedToppingId == 13 {
+                    
+                    selectedToppingId = 10
+                    
+                }
+            }
+        }
+    }
+    var isKingSize: Bool = false
+    var churrosCount: Int = 5
+    var selectedToppingId: Int = 10
     var selectedSupplementIds: Set<Int> = []
     var comment: String = ""
 }

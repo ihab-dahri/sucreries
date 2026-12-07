@@ -20,23 +20,9 @@ class SweetsRepoDummyImpl: SweetsRepository {
         Sweet(id: 21, name: "Hazelnuts", price: 1.30, type: .supplement)
     ]
     
-    @Published var order = Order() {
-        didSet {
-            
-            if order.selectedBaseId != 0 {
-                order.isKingSize = false
-            }
-            if order.selectedBaseId == 2 {
-                
-                order.selectedSupplementIds.removeAll()
-                if order.selectedToppingId == 13 {
-                    
-                    order.selectedToppingId = 10
-                    
-                }
-            }
-        }
-    }
+    @Published var order = Order() 
+    
+    
     
     func getBases() -> [Sweet] {
         sweets.filter { $0.type == .base }
