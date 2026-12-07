@@ -10,28 +10,29 @@ struct SweetRowView: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            // Bouton radio
+           
             Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
                 .foregroundColor(isSelected ? .purple : .gray)
                 .font(.title3)
             
-            // Image de la sucrerie
+           
             Image(sweet.name.lowercased())
                 .resizable()
                 .scaledToFit()
                 .frame(width: 40, height: 35)
             
-            // Nom (Pancake, Waffle, Churros)
+            
             Text(sweet.name)
                 .font(.body)
             
-            // Options spécifiques selon le produit
-            if sweet.id == 0 { // Pancake -> Toggle king size
+            
+            if sweet.id == 0 {
                 Toggle("king size", isOn: $order.isKingSize)
                     .disabled(!isSelected)
                     .foregroundColor(isSelected ? .primary : .gray)
                     .padding(.leading, 8)
-            } else if sweet.id == 2 { // Churros -> Boutons - / + et compteur
+            } else if sweet.id == 2 {
+                
                 Spacer()
                 HStack(spacing: 8) {
                     Button("-") {

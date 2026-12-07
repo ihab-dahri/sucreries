@@ -4,7 +4,7 @@ struct ExtraRowView: View {
     let extra: Sweet
     @Binding var order: Order
     
-    // Règle métier : Extras indisponibles si Churros (id: 2) sélectionné
+    
     var isEnabled: Bool {
         order.selectedBaseId != 2
     }

@@ -4,7 +4,7 @@ struct ToppingRowView: View {
     let topping: Sweet
     @Binding var order: Order
     
-    // Règle métier : Marmelade (id: 13) indisponible si Churros (id: 2) sélectionné
+   
     var isEnabled: Bool {
         !(order.selectedBaseId == 2 && topping.id == 13)
     }

@@ -9,4 +9,7 @@ protocol SweetsRepository: ObservableObject {
     func getToppings() -> [Sweet]
     func getSupplements() -> [Sweet]
     func getTotalPrice() -> Double
+    func getSelectedBase() -> Sweet?
+    func getSummaryDescription() -> String
+    func getEmailBody() -> String
 }

@@ -4,9 +4,9 @@ struct OrderView: View {
     @StateObject var repository = Injector.sweetsRepository
     @State private var navigateToSummary = false
     
-    // Calcul du prix uniquement pour la section "Your sweet" (affiché en haut à droite sur la maquette)
+    
     var basePrice: Double {
-        if repository.order.selectedBaseId == 2 { // Churros
+        if repository.order.selectedBaseId == 2 { 
             switch repository.order.churrosCount {
             case 5: return 3.00
             case 10: return 5.50
@@ -24,7 +24,7 @@ struct OrderView: View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 18) {
                 
-                // --- SECTION 1 : Your sweet ---
+                
                 HStack {
                     Text("Your sweet")
                         .font(.title3)
@@ -41,7 +41,7 @@ struct OrderView: View {
                 
                 Divider()
                 
-                // --- SECTION 2 : Topping ---
+               
                 Text("Topping")
                     .font(.title3)
                 
@@ -53,7 +53,7 @@ struct OrderView: View {
                 
                 Divider()
                 
-                // --- SECTION 3 : Extras ---
+               
                 Text("Extras")
                     .font(.title3)
                     .foregroundColor(repository.order.selectedBaseId == 2 ? .gray.opacity(0.5) : .primary)
@@ -66,7 +66,7 @@ struct OrderView: View {
                 
                 Spacer()
                 
-                // --- SECTION 4 : Prix total & Bouton Order ---
+              
                 HStack {
                     Text("Price")
                         .font(.title2)
@@ -90,9 +90,8 @@ struct OrderView: View {
             .padding()
             .navigationTitle("Sweet Treats")
             .navigationDestination(isPresented: $navigateToSummary) {
-                // Placeholder vers le 2ème écran
-                Text("Écran 2 : Your order")
-            }
+                            SummaryView(repository: repository)
+                        }
         }
     }
 }

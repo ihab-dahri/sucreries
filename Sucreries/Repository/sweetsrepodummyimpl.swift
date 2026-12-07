@@ -72,4 +72,70 @@ class SweetsRepoDummyImpl: SweetsRepository {
         
         return total
     }
+    func getSelectedBase() -> Sweet? {
+            sweets.first { $0.id == order.selectedBaseId }
+        }
+        
+       
+        func getSummaryDescription() -> String {
+            guard let base = getSelectedBase() else { return "" }
+            
+            var title = ""
+            if order.selectedBaseId == 2 { // Churros
+                title = "\(order.churrosCount) churros"
+            } else {
+                title = base.name
+                if order.selectedBaseId == 0 && order.isKingSize {
+                    title += " king size"
+                }
+            }
+            
+            var additions: [String] = []
+            if let topping = sweets.first(where: { $0.id == order.selectedToppingId }), topping.id != 10 {
+                additions.append(topping.name.lowercased())
+            }
+            if order.selectedBaseId != 2 {
+                let selectedSupps = getSupplements().filter { order.selectedSupplementIds.contains($0.id) }
+                additions.append(contentsOf: selectedSupps.map { $0.name.lowercased() })
+            }
+            
+            if additions.isEmpty {
+                return title
+            } else {
+                return "\(title) with \(additions.joined(separator: ", "))"
+            }
+        }
+        
+        
+        func getEmailBody() -> String {
+            guard let base = getSelectedBase() else { return "" }
+            
+            let sweetLine: String
+            if order.selectedBaseId == 2 {
+                sweetLine = "churros: \(order.churrosCount)"
+            } else if order.selectedBaseId == 0 {
+                sweetLine = order.isKingSize ? "pancake: king size" : "pancake: normal"
+            } else {
+                sweetLine = base.name.lowercased()
+            }
+            
+            let toppingName = sweets.first(where: { $0.id == order.selectedToppingId })?.name.lowercased() ?? "none"
+            
+            let extrasLine: String
+            if order.selectedBaseId == 2 || order.selectedSupplementIds.isEmpty {
+                extrasLine = "none"
+            } else {
+                let selectedSupps = getSupplements().filter { order.selectedSupplementIds.contains($0.id) }
+                extrasLine = selectedSupps.map { $0.name.lowercased() }.joined(separator: ", ")
+            }
+            
+            return """
+            My order:
+            \(sweetLine)
+            topping: \(toppingName)
+            extras: \(extrasLine)
+            My comment:
+            \(order.comment)
+            """
+        }
 }
